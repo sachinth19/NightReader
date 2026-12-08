@@ -1,0 +1,44 @@
+name: 🐞 Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a PDF with …
+        2. Switch to Night mode
+        3. …
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Reading mode
+      options: [Match System, Light, Dark (Smart Invert), Night, Sepia, Custom, Not related]
+  - type: input
+    id: version
+    attributes:
+      label: Night Reader version
+      description: Night Reader → About Night Reader
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: "macOS 15.2, MacBook Air M2"
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or sample PDF
+      description: Drag files in here if you can share them.

@@ -1,0 +1,56 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @AppStorage(Prefs.mode) private var mode: ReadingMode = .auto
+    @AppStorage(Prefs.brightness) private var brightness = 0.0
+    @AppStorage(Prefs.contrast) private var contrast = 1.0
+    @AppStorage(NightSchedule.enabledKey) private var nightScheduleEnabled = false
+    @AppStorage(NightSchedule.startKey) private var nightStart = NightSchedule.defaultStart
+    @AppStorage(NightSchedule.endKey) private var nightEnd = NightSchedule.defaultEnd
+
+    var body: some View {
+        Form {
+            Section("Pages") {
+                Picker("Reading mode", selection: $mode) {
+                    ForEach(ReadingMode.allCases) { Text($0.title).tag($0) }
+                }
+                LabeledContent("Brightness") {
+                    Slider(value: $brightness, in: -0.3...0.3)
+                }
+                LabeledContent("Contrast") {
+                    Slider(value: $contrast, in: 0.6...1.4)
+                }
+                Button("Reset Brightness and Contrast") {
+                    brightness = 0
+                    contrast = 1
+                }
+                .disabled(brightness == 0 && contrast == 1)
+            }
+
+            Section("Night schedule") {
+                Toggle("Use dark pages at night", isOn: $nightScheduleEnabled)
+                Picker("From", selection: $nightStart) {
+                    ForEach(0..<24, id: \.self) { Text(NightSchedule.hourLabel($0)).tag($0) }
+                }
+                .disabled(!nightScheduleEnabled)
+                Picker("Until", selection: $nightEnd) {
+                    ForEach(0..<24, id: \.self) { Text(NightSchedule.hourLabel($0)).tag($0) }
+                }
+                .disabled(!nightScheduleEnabled)
+                Text("Applies when the reading mode is Match System.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Signature") {
+                Button("Delete Saved Signature") { SignatureStore.clear() }
+            }
+
+            Text("⇧⌘D toggles dark pages in any window. The app theme is under View → Theme.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .formStyle(.grouped)
+        .frame(width: 460)
+    }
+}
