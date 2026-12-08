@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/sachinth19/NightReader/releases/latest/download/NightReader.zip"><b>⬇ Download for Mac</b></a>
+  &nbsp;·&nbsp; <a href="https://sachinth19.github.io/NightReader/"><b>Website</b></a>
   &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="#installation">Installation</a>
   &nbsp;·&nbsp; <a href="#keyboard-shortcuts">Shortcuts</a>
