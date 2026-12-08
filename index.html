@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Reader</title>
+<meta name="claude:search" content="Website for Night Reader, a free dark-mode PDF reader for the Mac. A landing page with a live demo that switches a sample page between Smart Invert, Night, Sepia and Light modes, a feature list, and a help section with install steps, keyboard shortcuts, privacy notes and uninstall commands. Deep night-green design with highlighter accents, like an app product site with built-in docs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product site, calm and nocturnal, for people who read late
+   IDEA a reading lamp over a page at night: the page itself is the hero
+   PICTURE a working Night Reader window whose sample page switches reading modes
+   COLOUR night green ground, moon paper ink, highlighter lime accent
+   TYPE Newsreader (bookish display) + Inter
+   LAYOUT laptop: title across the top, the app window wide beneath; phone: title, window, buttons */
+:root{color-scheme:dark;--bg:#0e1a1c;--bg2:#132326;--panel:#182b2f;--line:#2a4146;--ink:#e9efe8;--mute:#a7b8b3;--hl:#d8f36a;--hl2:#f7c96b;--paper:#f4efe3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:var(--hl)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:var(--hl);color:#14200a;border-color:var(--hl)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:600 19px Newsreader,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:600px){nav .btn{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="22" rx="4" fill="#f4efe3"/><path d="M17 7a6 6 0 1 0 2 9.5A7 7 0 0 1 17 7z" fill="#0e1a1c"/><rect x="7" y="19" width="12" height="2" rx="1" fill="#d8f36a"/></svg>Night Reader</a>
+  <div class="links"><a href="#features">Features</a><a href="#docs">Help</a><a href="#shortcuts">Shortcuts</a><a href="#faq">FAQ</a></div>
+  <a class="btn main" href="https://github.com/sachinth19/NightReader/releases/latest">Download</a>
+</div></nav>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,80px);background:radial-gradient(1200px 500px at 70% 0%,#1d3a3a 0%,transparent 65%),var(--bg)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero h1 mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--hl) 45%,transparent) 58%);color:inherit}
+.hero p{color:var(--mute);font-size:17px;margin:0 0 18px;max-width:44ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.req{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:820px){.hero-top{grid-template-columns:1fr;gap:16px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="hero-top">
+    <h1>A PDF reader that's easy on your eyes <mark>after dark</mark>.</h1>
+    <div>
+      <p>Night Reader turns white pages dark without ruining photos and charts. Native to the Mac, free, and quiet about your files.</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/sachinth19/NightReader/releases/latest">Download for Mac</a>
+        <a class="btn" href="#docs">Read the guide</a>
+      </div>
+      <div class="req">Version 1.0 · macOS 14 or later · Apple Silicon and Intel</div>
+    </div>
+  </div>
+
+<style>
+.win{border-radius:14px;background:#0b1416;border:1px solid var(--line);box-shadow:0 30px 70px -30px #000;overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#142225;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.tab{font-size:13px;color:var(--ink);background:#0b1416;padding:5px 12px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modes{display:flex;gap:4px;margin-left:auto;background:#0b1416;padding:3px;border-radius:9px;flex-wrap:wrap}
+.modes button{font:500 13px Inter,sans-serif;color:var(--mute);background:transparent;border:0;padding:0 12px;min-height:34px;border-radius:7px;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--hl);color:#14200a}
+.body{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:440px}
+.side{background:#0f1b1d;border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:10px}
+.thumb{height:80px;border-radius:4px;border:1px solid var(--line);background:#1b2b2e;position:relative}
+.thumb.on{outline:2px solid var(--hl)}
+.thumb::after{content:"";position:absolute;inset:12px 14px;background:repeating-linear-gradient(#3a5056 0 2px,transparent 2px 7px)}
+.stage{padding:26px clamp(14px,4vw,40px);display:grid;place-items:center;background:#0b1416;transition:background .4s}
+.page{width:min(100%,560px);padding:clamp(20px,4vw,40px);border-radius:4px;font:16px/1.6 Newsreader,Georgia,serif;transition:background .4s,color .4s,filter .4s;box-shadow:0 12px 30px -16px #000}
+.page h3{font-size:24px;margin-bottom:10px}
+.page p{margin:0 0 12px}
+.page .hlt{background:color-mix(in srgb,var(--hl2) 55%,transparent);border-radius:2px;padding:0 2px}
+.page figure{margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.page figcaption{font:13px/1.45 Inter,sans-serif;opacity:.8}
+.chart{height:120px;display:flex;align-items:flex-end;gap:7px;padding:10px;border-radius:4px;background:#ffffff;border:1px solid #ddd}
+.chart i{flex:1;border-radius:2px 2px 0 0}
+.page.light{background:#fff;color:#1b1b1b}
+.page.smart{background:#1c1d1f;color:#e6e6e2}
+.page.smart .chart{background:#fff}
+.page.night{background:#000;color:#d5d0c4}
+.page.night .chart{filter:invert(1) hue-rotate(180deg)}
+.page.sepia{background:#f1e3c6;color:#4a3826}
+.page.sepia .chart{filter:sepia(.5)}
+.note{font-size:13px;color:var(--mute);padding:10px 14px;border-top:1px solid var(--line);background:#0f1b1d}
+@media(max-width:700px){.body{grid-template-columns:1fr}.side{display:none}.page figure{grid-template-columns:1fr}}
+</style>
+  <div class="win" role="figure" aria-label="Night Reader window showing a sample page">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tab">Field Notes on Moths.pdf</div>
+      <div class="modes" id="modes">
+        <button aria-pressed="true" data-m="smart">Smart Invert</button>
+        <button aria-pressed="false" data-m="night">Night</button>
+        <button aria-pressed="false" data-m="sepia">Sepia</button>
+        <button aria-pressed="false" data-m="light">Off</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="side"><div class="thumb"></div><div class="thumb on"></div><div class="thumb"></div><div class="thumb"></div></div>
+      <div class="stage"><article class="page smart" id="page">
+        <h3>Chapter 3 · Light and the night flyers</h3>
+        <p>Most moths navigate by keeping a distant light at a fixed angle. <span class="hlt">A nearby lamp breaks that rule</span>, which is why they spiral toward porch lights instead of flying past.</p>
+        <p>Counts taken over one summer show how activity rises after dusk and fades before dawn.</p>
+        <figure>
+          <div class="chart" id="chart"></div>
+          <figcaption>Moths caught per hour, 8 pm to 5 am. In Smart Invert the chart keeps its real colours while the page goes dark.</figcaption>
+        </figure>
+      </article></div>
+    </div>
+    <div class="note" id="modeNote">Smart Invert darkens text and paper but leaves photos and charts in their real colours.</div>
+  </div>
+  <p class="req">Sample page for illustration. Try each mode.</p>
+</div></header>
+
+<style>
+.feat{background:var(--bg2)}
+.feat h2,.docs h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 32px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.col h3{font-size:24px;margin:12px 0 12px}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.col li b{font-weight:600}
+.col svg{display:block}
+kbd{font:500 12px Inter,sans-serif;background:#0b1416;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap;color:var(--ink)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band feat" id="features"><div class="wrap">
+  <h2>Everything you need to read, mark up and organise PDFs</h2>
+  <p class="lead">Built with Apple's own PDF engine, so it opens fast, scrolls smoothly and feels like a Mac app should.</p>
+  <div class="cols">
+    <div class="col">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3a3c"/><path d="M27 11a12 12 0 1 0 6 19 13 13 0 0 1-6-19z" fill="#f4efe3"/></svg>
+      <h3>Reading</h3>
+      <ul>
+        <li><b>Smart Invert</b>, Night and Sepia modes</li>
+        <li>Brightness and contrast sliders for the page</li>
+        <li><b>Night schedule</b> turns pages dark between hours you choose</li>
+        <li>Focus Mode <kbd>⇧⌘F</kbd>, reading ruler <kbd>⌥⌘R</kbd>, Read Aloud <kbd>⌃⌘P</kbd></li>
+        <li>Reading time left in the current chapter</li>
+        <li>Tabs, two-page and book layouts, and it reopens where you left off</li>
+        <li>App themes: Dark, Pitch Black and Light</li>
+      </ul>
+    </div>
+    <div class="col">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3a3c"/><rect x="12" y="13" width="9" height="18" rx="2" fill="#f4efe3"/><rect x="23" y="13" width="9" height="18" rx="2" fill="#d8f36a"/></svg>
+      <h3>Organising</h3>
+      <ul>
+        <li>Library of recent files, Favorites and Collections</li>
+        <li>Collections link to your files without copying them</li>
+        <li>Sidebar with thumbnails, contents, bookmarks and highlights</li>
+        <li>Search with a results list, page numbers and Match Case</li>
+        <li>Reopen Closed Document <kbd>⇧⌘T</kbd></li>
+      </ul>
+    </div>
+    <div class="col">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#1f3a3c"/><rect x="11" y="22" width="22" height="7" rx="2" fill="#f7c96b"/><path d="M14 18h16" stroke="#f4efe3" stroke-width="3" stroke-linecap="round"/></svg>
+      <h3>Editing</h3>
+      <ul>
+        <li>Highlight, underline and strikethrough, with notes</li>
+        <li><b>Export highlights and notes</b> to Markdown</li>
+        <li>Text boxes, shapes, arrows and a saved signature</li>
+        <li>Fill in PDF forms</li>
+        <li>Rotate, delete, reorder, insert, split and combine pages</li>
+        <li>Copy as Quote <kbd>⌥⌘C</kbd> and Look Up <kbd>⌃⌘D</kbd></li>
+        <li>Add or remove passwords, and undo anything with <kbd>⌘Z</kbd></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.docs .grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:84px;display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--line);padding-left:14px}
+.toc a{color:var(--mute);text-decoration:none;font-size:15px;padding:4px 0}
+.toc a:hover{color:var(--ink)}
+.doc section{padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.doc section:last-child{border:0;margin:0}
+.doc h3{font-size:28px;margin-bottom:12px}
+.doc p,.doc li{max-width:68ch}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hl);color:#14200a;font-weight:600}
+.code{position:relative;background:#0b1416;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+.code pre{margin:0;padding:16px 16px 16px 16px;font:13.5px/1.6 ui-monospace,Menlo,monospace;color:var(--ink)}
+.copy{position:absolute;top:8px;right:8px;min-height:34px;padding:0 12px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td:last-child{white-space:nowrap}
+.warn{background:color-mix(in srgb,var(--hl2) 12%,transparent);border:1px solid color-mix(in srgb,var(--hl2) 40%,transparent);border-radius:10px;padding:12px 16px;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{color:var(--mute);margin:10px 0 0}
+@media(max-width:900px){.docs .grid{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 16px;border:0;padding:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}}
+</style>
+<section class="band docs" id="docs"><div class="wrap">
+  <h2>Help and guide</h2>
+  <p class="lead">Install it, learn the shortcuts, and see exactly what it stores on your Mac.</p>
+  <div class="grid">
+    <div class="toc">
+      <a href="#install">Install</a><a href="#first">First launch</a><a href="#modes-help">Reading modes</a><a href="#shortcuts">Shortcuts</a><a href="#highlights">Highlights</a><a href="#privacy">Your files</a><a href="#uninstall">Uninstall</a><a href="#faq">FAQ</a>
+    </div>
+    <div class="doc">
+      <section id="install">
+        <h3>Install</h3>
+        <ol class="steps">
+          <li>Download <b>NightReader.zip</b> from the <a href="https://github.com/sachinth19/NightReader/releases/latest">latest release</a>.</li>
+          <li>Unzip it and drag <b>Night Reader</b> into your Applications folder.</li>
+          <li>Open it from Applications or Launchpad.</li>
+        </ol>
+        <p>Needs macOS 14 Sonoma or later. Runs natively on Apple Silicon and Intel Macs.</p>
+      </section>
+
+      <section id="first">
+        <h3>First launch: “Open Anyway”</h3>
+        <p>Night Reader isn't notarized by Apple yet, so macOS stops it the first time you open it. This is about trust, not safety: the app gets the same permissions as any other download.</p>
+        <ol class="steps">
+          <li>Open Night Reader once and close the warning.</li>
+          <li>Go to <b>System Settings → Privacy &amp; Security</b>.</li>
+          <li>Scroll down and click <b>Open Anyway</b> next to Night Reader, then confirm.</li>
+        </ol>
+        <p>You only need to do this once.</p>
+      </section>
+
+      <section id="modes-help">
+        <h3>Reading modes</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Mode</th><th>What it does</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td><b>Smart Invert</b></td><td>Dark paper and light text, with images and charts kept in their real colours.</td><td>Papers, reports</td></tr>
+            <tr><td><b>Night</b></td><td>Inverts the whole page to near-black.</td><td>Plain text, books</td></tr>
+            <tr><td><b>Sepia</b></td><td>Warm paper tone with dark brown text.</td><td>Long reads</td></tr>
+          </tbody>
+        </table></div>
+        <p>Use the sun button in the toolbar for brightness and contrast. Set a <b>Night schedule</b> in Settings to switch modes automatically in the evening.</p>
+      </section>
+
+      <section id="shortcuts">
+        <h3>Keyboard shortcuts</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+          <tbody>
+            <tr><td>Focus Mode (hide toolbar and sidebar)</td><td><kbd>⇧⌘F</kbd></td></tr>
+            <tr><td>Reading ruler</td><td><kbd>⌥⌘R</kbd></td></tr>
+            <tr><td>Read Aloud</td><td><kbd>⌃⌘P</kbd></td></tr>
+            <tr><td>Reopen closed document</td><td><kbd>⇧⌘T</kbd></td></tr>
+            <tr><td>Copy as Quote</td><td><kbd>⌥⌘C</kbd></td></tr>
+            <tr><td>Look Up selected word</td><td><kbd>⌃⌘D</kbd></td></tr>
+            <tr><td>Undo</td><td><kbd>⌘Z</kbd></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="highlights">
+        <h3>Highlights and notes</h3>
+        <p>Select text and choose highlight, underline or strikethrough. Click a highlight to add a note. Every highlight appears in the sidebar, so you can jump back to it.</p>
+        <p>To take your notes elsewhere, use <b>Export Highlights and Notes</b>. You get a Markdown file with each passage, its page number and your note, ready for Obsidian, Notion or any text editor.</p>
+        <p class="warn"><b>Replace Text only covers the words.</b> The original text is still inside the file underneath, so don't use it to hide private information.</p>
+      </section>
+
+      <section id="privacy">
+        <h3>What it stores on your Mac</h3>
+        <p>Night Reader uses only standard Apple frameworks and never takes over PDFs: Preview stays your default unless you change it. The only files it writes are:</p>
+        <ul>
+          <li>Its settings: <code>~/Library/Preferences/io.github.sachinth19.nightreader.plist</code></li>
+          <li><code>Library.json</code> (favorites and collections) and <code>ReadingState.json</code> (last page and zoom) in <code>~/Library/Application Support/Night Reader/</code></li>
+          <li>Files you choose to save, always through a normal Save dialog. Split adds 2, 3 and so on to names instead of overwriting.</li>
+        </ul>
+        <p>Saving changes overwrites the PDF, as in Preview. Use <b>Save As</b> to keep the original.</p>
+      </section>
+
+      <section id="uninstall">
+        <h3>Uninstall</h3>
+        <p>Paste this into Terminal to remove the app and everything it stored:</p>
+        <div class="code"><button class="btn copy" data-copy="un">Copy</button><pre id="un">rm -rf "/Applications/Night Reader.app" "$HOME/Library/Application Support/Night Reader"
+defaults delete io.github.sachinth19.nightreader</pre></div>
+        <p>Nothing else is left behind.</p>
+      </section>
+
+      <section id="faq">
+        <h3>FAQ</h3>
+        <details><summary>Is it free?</summary><p>Yes. Night Reader is free and its source code is on GitHub.</p></details>
+        <details><summary>Why does macOS warn me when I open it?</summary><p>The app isn't notarized by Apple yet. Follow the First launch steps above once and it opens normally after that.</p></details>
+        <details><summary>Will it replace Preview?</summary><p>No. It registers as an alternative PDF app. To make it your default, select a PDF in Finder, choose File → Get Info, pick Night Reader under “Open with” and click Change All.</p></details>
+        <details><summary>Does it upload my documents anywhere?</summary><p>No. Everything stays on your Mac. The app only writes the files listed under “What it stores on your Mac”.</p></details>
+        <details><summary>I found a bug or have an idea</summary><p>Open an issue on <a href="https://github.com/sachinth19/NightReader/issues">GitHub</a>. Include your macOS version and, if you can, the steps to reproduce it.</p></details>
+      </section>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--hl);color:#14200a}
+.end .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.end h2{font-size:clamp(30px,4vw,46px)}
+.end .btn{background:#0e1a1c;color:var(--ink);border-color:#0e1a1c}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px 28px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--mute)}
+</style>
+<section class="band end"><div class="wrap">
+  <h2>Read late. Sleep better.</h2>
+  <a class="btn" href="https://github.com/sachinth19/NightReader/releases/latest">Download Night Reader 1.0</a>
+</div></section>
+<footer><div class="wrap">
+  <span>Night Reader · a free PDF reader for macOS</span>
+  <span><a href="https://github.com/sachinth19/NightReader">Source on GitHub</a> · <a href="https://github.com/sachinth19/NightReader/releases">Release notes</a> · <a href="https://github.com/sachinth19/NightReader/issues">Report an issue</a></span>
+</div></footer>
+
+<script>
+{
+  const notes = {
+    smart: 'Smart Invert darkens text and paper but leaves photos and charts in their real colours.',
+    night: 'Night inverts everything, charts included, for the darkest possible page.',
+    sepia: 'Sepia gives a warm paper tone that is gentler than white for long reading.',
+    light: 'Off shows the page as printed: bright white paper.'
+  };
+  const vals = [3, 9, 18, 26, 22, 15, 10, 5, 2];
+  const cols = ['#e4572e', '#f3a712', '#4caf50', '#2e86de', '#8e44ad'];
+  const chart = document.getElementById('chart');
+  chart.innerHTML = vals.map((v, i) => `<i style="height:${(v / 26) * 100}%;background:${cols[i % cols.length]}"></i>`).join('');
+  const page = document.getElementById('page');
+  const note = document.getElementById('modeNote');
+  const btns = document.querySelectorAll('#modes button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    page.className = 'page ' + b.dataset.m;
+    note.textContent = notes[b.dataset.m];
+  }));
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  }));
+}
+</script>
+</body>
+</html>
