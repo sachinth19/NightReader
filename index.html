@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Night Reader</title>
-<meta name="claude:search" content="Website for Night Reader, a free dark-mode PDF reader for the Mac. A landing page with a live demo that switches a sample page between Smart Invert, Night, Sepia and Light modes, a feature list, and a help section with install steps, keyboard shortcuts, privacy notes and uninstall commands. Pitch-black terminal design with an aqua accent and colourful prompts in green, magenta, yellow and blue, like a themed shell, like a developer tool site with built-in docs.">
+<meta name="claude:search" content="Website for Night Reader, a free dark-mode PDF reader for the Mac. A landing page with a live demo that switches a sample page between Smart Invert, Night, Sepia and Light modes, a feature list, and a release history, a help section with install steps, keyboard shortcuts, privacy notes and uninstall commands. Pitch-black terminal design with an aqua accent and colourful prompts in green, magenta, yellow and blue, like a themed shell, like a developer tool site with built-in docs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -45,7 +45,7 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="2" width="20" height="22" rx="4" fill="#f4efe3"/><path d="M17 7a6 6 0 1 0 2 9.5A7 7 0 0 1 17 7z" fill="#000"/><rect x="7" y="19" width="12" height="2" rx="1" fill="#33e1ed"/></svg>Night Reader</a>
-  <div class="links"><a href="#features">Features</a><a href="#docs">Help</a><a href="#shortcuts">Shortcuts</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#releases">Releases</a><a href="#features">Features</a><a href="#docs">Help</a><a href="#shortcuts">Shortcuts</a><a href="#faq">FAQ</a></div>
   <a class="btn main" href="https://github.com/sachinth19/NightReader/releases/latest">Download</a>
 </div></nav>
 
@@ -69,7 +69,7 @@ nav .links a:hover{color:var(--ink)}
         <a class="btn main" href="https://github.com/sachinth19/NightReader/releases/latest">download --mac</a>
         <a class="btn" href="#docs">manual</a>
       </div>
-      <div class="req">Version 1.0 · macOS 14 or later · Apple Silicon and Intel</div>
+      <div class="req">Version 1.1 · macOS 14 or later · Apple Silicon and Intel</div>
     </div>
   </div>
 
@@ -135,6 +135,47 @@ nav .links a:hover{color:var(--ink)}
 </div></header>
 
 <style>
+.rel{border-top:1px solid var(--line)}
+.rel h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}
+.rel h2::before{content:"$ ";color:var(--g)}
+.rel .card{border:1px solid var(--line);border-radius:6px;background:var(--panel);overflow:hidden}
+.rel .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.rel .tag{color:#000;background:var(--hl);font-weight:700;padding:2px 8px;border-radius:4px}
+.rel .latest{color:var(--g);border:1px solid var(--g);padding:1px 7px;border-radius:4px;font-size:12px}
+.rel .date{color:var(--mute);font-size:13px}
+.rel .head a{margin-left:auto;font-size:13px}
+.rel .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.rel .item{padding:16px 18px;border-bottom:1px solid var(--line)}
+.rel .item:nth-child(odd){border-right:1px solid var(--line)}
+.rel .item b{display:block;margin-bottom:4px}
+.rel .item:nth-child(1) b{color:var(--hl)}.rel .item:nth-child(2) b{color:var(--g)}.rel .item:nth-child(3) b{color:var(--m)}.rel .item:nth-child(4) b{color:var(--b)}
+.rel .item p{margin:0;color:var(--mute);font-size:14px}
+.rel .foot{padding:12px 18px;font-size:13px;color:var(--mute)}
+.rel .foot b{color:var(--y)}
+.rel .older{margin-top:14px;font-size:14px;color:var(--mute)}
+.rel .older span{color:var(--ink)}
+@media(max-width:700px){.rel .body{grid-template-columns:1fr}.rel .item:nth-child(odd){border-right:0}.rel .head a{margin-left:0}}
+</style>
+<section class="band rel" id="releases"><div class="wrap">
+  <h2>cat CHANGELOG.md</h2>
+  <p class="lead">What's new in each version. From 1.1 on, Night Reader installs new versions by itself.</p>
+  <div class="card">
+    <div class="head">
+      <span class="tag">v1.1.0</span><span class="latest">latest</span><span class="date">December 10, 2026</span>
+      <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.1.0">Release notes on GitHub</a>
+    </div>
+    <div class="body">
+      <div class="item"><b>Ribbon</b><p>Home, Annotate, Insert, Pages and View tabs with labelled buttons, in one slim row that wraps onto more rows in narrow windows. Hide it with <kbd>⌥⌘B</kbd>.</p></div>
+      <div class="item"><b>Automatic updates</b><p>A daily check for new versions, with release notes, a verified download and a relaunch into the new version. Check any time from Night Reader → Check for Updates.</p></div>
+      <div class="item"><b>Citation and figure previews</b><p>Rest the pointer on [12], “Figure 3”, “Table 2” or any link to see it in a small preview in your reading colours. Click it to jump there.</p></div>
+      <div class="item"><b>Reading progress</b><p>Progress bars on files in the Library, and a Continue Reading row for PDFs you haven't finished.</p></div>
+    </div>
+    <div class="foot"><b>fixed:</b> Pitch Black now paints the whole toolbar black in reading windows.</div>
+  </div>
+  <p class="older"><span>v1.0.0</span> · December 8, 2026 · First release: Smart Invert, Night and Sepia modes, Library and collections, highlights and notes, page editing. <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.0.0">Notes</a></p>
+</div></section>
+
+<style>
 .feat{background:var(--bg2)}
 .feat{border-top:1px solid var(--line)}
 .feat h2,.docs h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}
@@ -170,6 +211,7 @@ kbd{color:var(--y)!important;font:500 12px ui-monospace,'SF Mono',Menlo,'JetBrai
         <li>Reading time left in the current chapter</li>
         <li>Tabs, two-page and book layouts, and it reopens where you left off</li>
         <li>App themes: Dark, Pitch Black and Light</li>
+        <li><b>Hover previews</b> of citations, figures and links</li>
       </ul>
     </div>
     <div class="col">
@@ -181,6 +223,8 @@ kbd{color:var(--y)!important;font:500 12px ui-monospace,'SF Mono',Menlo,'JetBrai
         <li>Sidebar with thumbnails, contents, bookmarks and highlights</li>
         <li>Search with a results list, page numbers and Match Case</li>
         <li>Reopen Closed Document <kbd>⇧⌘T</kbd></li>
+        <li><b>Reading progress</b> and a Continue Reading row</li>
+        <li><b>Updates itself</b> when a new version is out</li>
       </ul>
     </div>
     <div class="col">
@@ -194,6 +238,7 @@ kbd{color:var(--y)!important;font:500 12px ui-monospace,'SF Mono',Menlo,'JetBrai
         <li>Rotate, delete, reorder, insert, split and combine pages</li>
         <li>Copy as Quote <kbd>⌥⌘C</kbd> and Look Up <kbd>⌃⌘D</kbd></li>
         <li>Add or remove passwords, and undo anything with <kbd>⌘Z</kbd></li>
+        <li>Every tool one click away in the <b>ribbon</b></li>
       </ul>
     </div>
   </div>
@@ -235,7 +280,7 @@ details p{color:var(--mute);margin:10px 0 0}
   <p class="lead">Install it, learn the shortcuts, and see exactly what it stores on your Mac.</p>
   <div class="grid">
     <div class="toc">
-      <a href="#install">Install</a><a href="#first">First launch</a><a href="#modes-help">Reading modes</a><a href="#shortcuts">Shortcuts</a><a href="#highlights">Highlights</a><a href="#privacy">Your files</a><a href="#uninstall">Uninstall</a><a href="#faq">FAQ</a>
+      <a href="#install">Install</a><a href="#first">First launch</a><a href="#modes-help">Reading modes</a><a href="#shortcuts">Shortcuts</a><a href="#ribbon">Ribbon</a><a href="#previews">Previews</a><a href="#highlights">Highlights</a><a href="#updates">Updates</a><a href="#privacy">Your files</a><a href="#uninstall">Uninstall</a><a href="#faq">FAQ</a>
     </div>
     <div class="doc">
       <section id="install">
@@ -283,9 +328,32 @@ details p{color:var(--mute);margin:10px 0 0}
             <tr><td>Reopen closed document</td><td><kbd>⇧⌘T</kbd></td></tr>
             <tr><td>Copy as Quote</td><td><kbd>⌥⌘C</kbd></td></tr>
             <tr><td>Look Up selected word</td><td><kbd>⌃⌘D</kbd></td></tr>
+            <tr><td>Show or hide the ribbon</td><td><kbd>⌥⌘B</kbd></td></tr>
             <tr><td>Undo</td><td><kbd>⌘Z</kbd></td></tr>
           </tbody>
         </table></div>
+      </section>
+
+      <section id="ribbon">
+        <h3>The ribbon</h3>
+        <p>The slim bar under the toolbar holds every tool, grouped by tab, like Word or Foxit:</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Tab</th><th>What's on it</th></tr></thead>
+          <tbody>
+            <tr><td><b>Home</b></td><td>Page navigation, bookmark, highlight, quote, look up, zoom, reading mode, brightness, Read Aloud, Focus</td></tr>
+            <tr><td><b>Annotate</b></td><td>Highlight, underline, strikethrough, colour, replace text, add text, export highlights</td></tr>
+            <tr><td><b>Insert</b></td><td>Text box, shapes, signature, blank pages, pages from another file</td></tr>
+            <tr><td><b>Pages</b></td><td>Rotate, move, delete, export, split, combine, password</td></tr>
+            <tr><td><b>View</b></td><td>Page layout, reading mode, zoom, sidebar panels, ruler, Focus</td></tr>
+          </tbody>
+        </table></div>
+        <p>In a narrow window the buttons continue on a second row. Click the current tab to show only the tabs, or press <kbd>⌥⌘B</kbd> to hide the ribbon.</p>
+      </section>
+
+      <section id="previews">
+        <h3>Citation and figure previews</h3>
+        <p>Rest the pointer for a moment on a citation like <b>[12]</b>, a mention like <b>Figure 3</b> or <b>Table 2</b>, or any link inside the PDF. A small preview of the reference entry, figure or table opens beside it, in your current reading mode. Click the preview to go there, or move the pointer away to close it.</p>
+        <p>Turn previews off in <b>Settings → Links and citations</b>.</p>
       </section>
 
       <section id="highlights">
@@ -293,6 +361,13 @@ details p{color:var(--mute);margin:10px 0 0}
         <p>Select text and choose highlight, underline or strikethrough. Click a highlight to add a note. Every highlight appears in the sidebar, so you can jump back to it.</p>
         <p>To take your notes elsewhere, use <b>Export Highlights and Notes</b>. You get a Markdown file with each passage, its page number and your note, ready for Obsidian, Notion or any text editor.</p>
         <p class="warn"><b>Replace Text only covers the words.</b> The original text is still inside the file underneath, so don't use it to hide private information.</p>
+      </section>
+
+      <section id="updates">
+        <h3>Updates</h3>
+        <p>Night Reader 1.1 and later check GitHub for a new version once a day. When one is out, you'll see its release notes with three choices: <b>Install and Relaunch</b>, <b>Later</b> or <b>Skip This Version</b>.</p>
+        <p>Installing downloads the new version, checks it against the checksum GitHub publishes and confirms it's a genuine Night Reader build. Then the app replaces itself and reopens. If anything goes wrong, your current version stays as it is.</p>
+        <p>Check any time with <b>Night Reader → Check for Updates…</b>, or turn automatic checks off in <b>Settings → Updates</b>. If you're on 1.0, download 1.1 by hand once.</p>
       </section>
 
       <section id="privacy">
@@ -319,7 +394,8 @@ defaults delete io.github.sachinth19.nightreader</pre></div>
         <details><summary>Is it free?</summary><p>Yes. Night Reader is free and its source code is on GitHub.</p></details>
         <details><summary>Why does macOS warn me when I open it?</summary><p>The app isn't notarized by Apple yet. Follow the First launch steps above once and it opens normally after that.</p></details>
         <details><summary>Will it replace Preview?</summary><p>No. It registers as an alternative PDF app. To make it your default, select a PDF in Finder, choose File → Get Info, pick Night Reader under “Open with” and click Change All.</p></details>
-        <details><summary>Does it upload my documents anywhere?</summary><p>No. Everything stays on your Mac. The app only writes the files listed under “What it stores on your Mac”.</p></details>
+        <details><summary>Does it upload my documents anywhere?</summary><p>No. Everything stays on your Mac. The app only writes the files listed under “What it stores on your Mac”. Its only network request is the daily update check to GitHub, which sends no information about your files and can be turned off in Settings.</p></details>
+        <details><summary>How do I update?</summary><p>From version 1.1, Night Reader offers new versions itself and installs them in one click. On 1.0, download the latest release once and replace the app in Applications.</p></details>
         <details><summary>I found a bug or have an idea</summary><p>Open an issue on <a href="https://github.com/sachinth19/NightReader/issues">GitHub</a>. Include your macOS version and, if you can, the steps to reproduce it.</p></details>
       </section>
     </div>
@@ -340,7 +416,7 @@ footer a{color:var(--mute)}
 </style>
 <section class="band end"><div class="wrap">
   <h2>Read late. Sleep better.</h2>
-  <a class="btn" href="https://github.com/sachinth19/NightReader/releases/latest">Download Night Reader 1.0</a>
+  <a class="btn" href="https://github.com/sachinth19/NightReader/releases/latest">Download Night Reader 1.1</a>
 </div></section>
 <footer><div class="wrap">
   <span>Night Reader · a free PDF reader for macOS</span>
