@@ -3,6 +3,17 @@
 All notable changes to Night Reader are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+- **Automatic updates.** Night Reader checks GitHub for a new release once a day, shows the release notes, and can download, verify and install it, then relaunch. Use **Night Reader → Check for Updates…** to check now, or turn automatic checks off in Settings.
+- **Link, citation and figure previews.** Rest the pointer on a link, a citation like [12], or a reference like "Figure 3" or "Table 2" to see it in a small preview, in your reading colours. Click the preview to go there. Can be turned off in Settings.
+- **Ribbon.** Reading windows have a Word-style ribbon with Home, Annotate, Insert, Pages and View tabs, each with labelled buttons in groups. When the window is narrow, groups wrap onto more rows instead of hiding. Click the current tab or the arrow to collapse it, or use **View → Hide Ribbon** (⌥⌘B).
+- **Reading progress in the Library.** Recent documents, Favorites and Collections show how far through each PDF you are, and the Library home has a **Continue Reading** row for unfinished documents.
+
+### Fixed
+- **Pitch Black** now paints the whole toolbar black in reading windows.
+
 ## [1.0.0] - 2026-12-08
 
 First release.
@@ -30,4 +41,5 @@ First release.
 - Replace Text, **Copy as Quote** (⌥⌘C) and **Look Up** (⌃⌘D).
 - Add or remove passwords. Undo everything with ⌘Z.
 
+[1.1.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.0.0

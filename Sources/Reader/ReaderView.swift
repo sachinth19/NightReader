@@ -38,6 +38,7 @@ struct ReaderView: View {
     @State private var sidebarMode: SidebarMode = .pages
     @AppStorage("showSidebar") private var showSidebar = true
     @AppStorage("readingRuler") private var showsRuler = false
+    @AppStorage(RibbonTab.visibleKey) private var showRibbon = true
     @AppStorage(Prefs.brightness) private var brightness = 0.0
     @AppStorage(Prefs.contrast) private var contrast = 1.0
     @State private var showsAdjustments = false
@@ -75,6 +76,7 @@ struct ReaderView: View {
             }
         }
         .frame(minWidth: 720, minHeight: 500)
+        .background(WindowAccessor { window in WindowChrome.apply(theme, to: window) })
     }
 
     private var readerView: some View {
@@ -116,7 +118,18 @@ struct ReaderView: View {
             .surface(.content)
             .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 360)
         } detail: {
-            PDFKitView(controller: controller, appearance: appearance, showsRuler: showsRuler)
+            VStack(spacing: 0) {
+                if showRibbon && !controller.isFocusMode {
+                    RibbonView(document: document, controller: controller, mode: $mode,
+                               markupColor: $markupColor, showsRuler: $showsRuler, showSidebar: $showSidebar,
+                               blackBackground: theme.usesBlackBackground) { panel in
+                        sidebarMode = panel
+                        showSidebar = true
+                    }
+                    Divider()
+                }
+                PDFKitView(controller: controller, appearance: appearance, showsRuler: showsRuler)
+            }
         }
         .toolbar(removing: .sidebarToggle)
         .toolbar { toolbarContent }
@@ -197,28 +210,6 @@ struct ReaderView: View {
             .disabled(!controller.canAnnotate)
             .help("Highlight Selection (⌃⌘H)")
 
-            Menu {
-                Button { controller.addTextBox() } label: { Label("Text", systemImage: "textbox") }
-                Divider()
-                ForEach(ShapeKind.allCases) { kind in
-                    Button { controller.addShape(kind) } label: { Label(kind.title, systemImage: kind.systemImage) }
-                }
-                Divider()
-                Button { controller.addSignature(useSaved: false) } label: { Label("Signature…", systemImage: "signature") }
-                if SignatureStore.hasSaved {
-                    Button { controller.addSignature(useSaved: true) } label: { Label("Saved Signature", systemImage: "signature") }
-                }
-                Divider()
-                Button { controller.replaceSelectedText() } label: {
-                    Label("Replace Selected Text…", systemImage: "character.cursor.ibeam")
-                }
-                .disabled(!controller.hasTextSelection)
-            } label: {
-                Label("Insert", systemImage: "square.and.pencil")
-            }
-            .disabled(!controller.canAnnotate)
-            .help("Add text, shapes or a signature")
-
             if let fileURL {
                 let isFavorite = library.isFavorite(fileURL)
                 Button { library.toggleFavorite(fileURL) } label: {
@@ -297,16 +288,6 @@ struct ReaderView: View {
                 Button { controller.zoomIn() } label: { Image(systemName: "plus.magnifyingglass") }
                     .help("Zoom In (⌘=)")
             }
-
-            Menu {
-                Picker("Page Layout", selection: $controller.layout) {
-                    ForEach(PageLayout.allCases) { Text($0.title).tag($0) }
-                }
-                .pickerStyle(.inline)
-            } label: {
-                Image(systemName: "rectangle.split.2x1")
-            }
-            .help("Page Layout")
 
             Menu {
                 Picker("Reading Mode", selection: $mode) {

@@ -159,8 +159,10 @@ final class PDFController: NSObject, ObservableObject {
         let page = currentPage
         let scale = pdfView.autoScales ? nil : Double(pdfView.scaleFactor)
         let marks = bookmarks
+        let count = pageCount
         ReadingStateStore.shared.update(stateKey) {
             $0.page = page
+            $0.pageCount = count
             $0.scale = scale
             $0.bookmarks = marks
         }
@@ -201,6 +203,7 @@ final class PDFController: NSObject, ObservableObject {
     }
 
     func documentStructureDidChange() {
+        pdfView.linkPreview.reset()
         wordCounts = []
         readingTimeLeft = nil
         pageCount = document?.pageCount ?? 0

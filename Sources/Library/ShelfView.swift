@@ -114,11 +114,13 @@ struct PDFCard: View {
     let onRemove: () -> Void
 
     @ObservedObject private var library = LibraryStore.shared
+    @ObservedObject private var readingStates = ReadingStateStore.shared
     @State private var thumbnail: NSImage?
     @State private var isHovering = false
 
     var body: some View {
         let url = library.url(for: ref)
+        let progress = url.flatMap { readingStates.progress(for: $0) }
 
         VStack(spacing: 8) {
             ZStack(alignment: .topTrailing) {
@@ -126,6 +128,14 @@ struct PDFCard: View {
                     .frame(width: 124, height: 160)
                     .shadow(color: .black.opacity(isHovering ? 0.3 : 0.16), radius: isHovering ? 9 : 4, y: 2)
                     .opacity(url == nil ? 0.4 : 1)
+                    .overlay(alignment: .bottom) {
+                        if let progress {
+                            ReadingProgressBar(fraction: progress.fraction)
+                                .padding(.horizontal, 8)
+                                .padding(.bottom, 7)
+                                .help(progress.label)
+                        }
+                    }
 
                 if let url, isHovering || library.isFavorite(url) {
                     FavoriteToggle(url: url, prominent: true)

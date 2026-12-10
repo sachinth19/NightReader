@@ -44,6 +44,7 @@ struct RecentDocumentRow: View {
     let url: URL
 
     @ObservedObject private var library = LibraryStore.shared
+    @ObservedObject private var readingStates = ReadingStateStore.shared
     @State private var thumbnail: NSImage?
     @State private var isHovering = false
 
@@ -62,6 +63,18 @@ struct RecentDocumentRow: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .truncationMode(.head)
+                if let progress = readingStates.progress(for: url) {
+                    HStack(spacing: 6) {
+                        ReadingProgressBar(fraction: progress.fraction)
+                            .frame(width: 56)
+                        Text(progress.percentLabel)
+                            .font(.caption2)
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.top, 2)
+                    .help(progress.label)
+                }
             }
             Spacer(minLength: 0)
 

@@ -13,6 +13,28 @@ final class ReaderPDFView: PDFView {
     }
 
     private var drag: ObjectDrag?
+    private var hoverArea: NSTrackingArea?
+    lazy var linkPreview = LinkPreview(pdfView: self)
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let hoverArea { removeTrackingArea(hoverArea) }
+        let area = NSTrackingArea(rect: .zero,
+                                  options: [.mouseMoved, .mouseEnteredAndExited, .activeInKeyWindow, .inVisibleRect],
+                                  owner: self, userInfo: nil)
+        addTrackingArea(area)
+        hoverArea = area
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        super.mouseMoved(with: event)
+        if drag == nil { linkPreview.mouseMoved(event) }
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        super.mouseExited(with: event)
+        linkPreview.mouseExited()
+    }
 
     private func location(of event: NSEvent, nearest: Bool) -> (page: PDFPage, point: CGPoint)? {
         let point = convert(event.locationInWindow, from: nil)
@@ -21,6 +43,7 @@ final class ReaderPDFView: PDFView {
     }
 
     override func mouseDown(with event: NSEvent) {
+        linkPreview.dismiss()
         guard let controller, controller.canAnnotate,
               let hit = location(of: event, nearest: false),
               let annotation = controller.editableObject(at: hit.point, on: hit.page) else {

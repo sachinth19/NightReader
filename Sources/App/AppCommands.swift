@@ -12,6 +12,7 @@ struct AppCommands: Commands {
     @AppStorage(AppTheme.defaultsKey) private var theme: AppTheme = .dark
     @AppStorage("showSidebar") private var showSidebar = true
     @AppStorage("readingRuler") private var showsRuler = false
+    @AppStorage(RibbonTab.visibleKey) private var showRibbon = true
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
@@ -124,6 +125,8 @@ struct AppCommands: Commands {
         CommandGroup(replacing: .sidebar) {
             Button(showSidebar ? "Hide Sidebar" : "Show Sidebar") { showSidebar.toggle() }
                 .keyboardShortcut("s", modifiers: [.command, .option])
+            Button(showRibbon ? "Hide Ribbon" : "Show Ribbon") { showRibbon.toggle() }
+                .keyboardShortcut("b", modifiers: [.command, .option])
         }
 
         CommandGroup(after: .toolbar) {
@@ -161,6 +164,10 @@ struct AppCommands: Commands {
 
         // Wrapped in Group: a Commands body allows at most 10 top-level items.
         Group {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") { Updater.shared.check(userInitiated: true) }
+            }
+
             CommandGroup(after: .pasteboard) {
                 Button("Copy as Quote") { send(#selector(ReaderDocument.copyAsQuote(_:))) }
                     .keyboardShortcut("c", modifiers: [.command, .option])

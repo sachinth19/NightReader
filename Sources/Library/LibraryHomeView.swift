@@ -5,18 +5,22 @@ struct LibraryHomeView: View {
     @AppStorage(Prefs.mode) private var mode: ReadingMode = .auto
     @State private var isDropTargeted = false
     @State private var isHovering = false
+    @ObservedObject private var readingStates = ReadingStateStore.shared
 
     private var version: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
     }
 
     var body: some View {
+        let continuing = readingStates.inProgress(limit: 3)
+        let compact = !continuing.isEmpty
+
         VStack(spacing: 0) {
-            Spacer(minLength: 40)
+            Spacer(minLength: compact ? 24 : 40)
 
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
-                .frame(width: 112, height: 112)
+                .frame(width: compact ? 80 : 112, height: compact ? 80 : 112)
                 .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
 
             Text("Night Reader")
@@ -42,7 +46,7 @@ struct LibraryHomeView: View {
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: 380)
-                .frame(height: 180)
+                .frame(height: compact ? 130 : 180)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(Color.accentColor.opacity(isDropTargeted ? 0.16 : (isHovering ? 0.08 : 0.04)))
@@ -62,7 +66,7 @@ struct LibraryHomeView: View {
                 FileDrop.pdfURLs(from: providers) { $0.forEach(PDFOpener.open) }
             }
             .help("Choose a PDF in Finder")
-            .padding(.top, 30)
+            .padding(.top, compact ? 22 : 30)
 
             HStack(spacing: 8) {
                 Image(systemName: "moon.stars")
@@ -74,6 +78,11 @@ struct LibraryHomeView: View {
                 .fixedSize()
             }
             .padding(.top, 20)
+
+            if compact {
+                ContinueReadingSection(items: continuing)
+                    .padding(.top, 26)
+            }
 
             Spacer(minLength: 24)
 

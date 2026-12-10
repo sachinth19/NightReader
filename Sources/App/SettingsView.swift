@@ -7,6 +7,9 @@ struct SettingsView: View {
     @AppStorage(NightSchedule.enabledKey) private var nightScheduleEnabled = false
     @AppStorage(NightSchedule.startKey) private var nightStart = NightSchedule.defaultStart
     @AppStorage(NightSchedule.endKey) private var nightEnd = NightSchedule.defaultEnd
+    @AppStorage(Updater.autoCheckKey) private var autoCheckForUpdates = true
+    @AppStorage(LinkPreview.enabledKey) private var hoverPreviews = true
+    @ObservedObject private var updater = Updater.shared
 
     var body: some View {
         Form {
@@ -40,6 +43,28 @@ struct SettingsView: View {
                 Text("Applies when the reading mode is Match System.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+
+            Section("Links and citations") {
+                Toggle("Preview links, citations and figures on hover", isOn: $hoverPreviews)
+                Text("Hover over a reference like [12] or “Figure 3” to see it without leaving the page. Click the preview to go there.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Updates") {
+                Toggle("Check for updates automatically", isOn: $autoCheckForUpdates)
+                LabeledContent("Version \(AppVersion.current)") {
+                    Button(updater.isChecking ? "Checking…" : "Check Now") {
+                        updater.check(userInitiated: true)
+                    }
+                    .disabled(updater.isChecking || updater.isInstalling)
+                }
+                if let lastChecked = updater.lastChecked {
+                    Text("Last checked \(lastChecked.formatted(.relative(presentation: .named))).")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             Section("Signature") {

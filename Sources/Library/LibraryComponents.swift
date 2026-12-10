@@ -219,3 +219,79 @@ extension URL {
         (path as NSString).abbreviatingWithTildeInPath
     }
 }
+
+struct ReadingProgressBar: View {
+    let fraction: Double
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.primary.opacity(0.14))
+                Capsule()
+                    .fill(Color.accentColor)
+                    .frame(width: max(3, geometry.size.width * min(max(fraction, 0), 1)))
+            }
+        }
+        .frame(height: 3)
+        .accessibilityElement()
+        .accessibilityLabel("Reading progress")
+        .accessibilityValue("\(Int((fraction * 100).rounded())) percent")
+    }
+}
+
+struct ContinueReadingSection: View {
+    let items: [ReadingProgress]
+
+    private let columns = [GridItem(.adaptive(minimum: 180, maximum: 240), spacing: 12)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Continue Reading")
+                .font(.headline)
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+                ForEach(items, id: \.url) { ContinueReadingCard(item: $0) }
+            }
+        }
+        .frame(maxWidth: 640, alignment: .leading)
+    }
+}
+
+struct ContinueReadingCard: View {
+    let item: ReadingProgress
+
+    @State private var thumbnail: NSImage?
+    @State private var isHovering = false
+
+    var body: some View {
+        HStack(spacing: 10) {
+            PDFThumbnail(image: thumbnail, url: item.url)
+                .frame(width: 40, height: 52)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.url.deletingPathExtension().lastPathComponent)
+                    .font(.system(size: 12, weight: .medium))
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Text(item.label)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                ReadingProgressBar(fraction: item.fraction)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(Color.primary.opacity(isHovering ? 0.08 : 0.04))
+        )
+        .contentShape(Rectangle())
+        .onTapGesture { PDFOpener.open(item.url) }
+        .onHover { isHovering = $0 }
+        .animation(.easeOut(duration: 0.12), value: isHovering)
+        .help(item.url.path)
+        .contextMenu { LibraryMenuItems(url: item.url) }
+        .task(id: item.url) {
+            thumbnail = await ThumbnailCache.shared.image(for: item.url, size: CGSize(width: 80, height: 104))
+        }
+    }
+}
