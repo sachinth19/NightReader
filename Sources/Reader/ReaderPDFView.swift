@@ -14,6 +14,8 @@ final class ReaderPDFView: PDFView {
 
     private var drag: ObjectDrag?
     private var hoverArea: NSTrackingArea?
+    private var snapshotStart: NSPoint?
+    private var snapshotBand: CAShapeLayer?
     lazy var linkPreview = LinkPreview(pdfView: self)
 
     override func updateTrackingAreas() {
@@ -28,7 +30,64 @@ final class ReaderPDFView: PDFView {
 
     override func mouseMoved(with event: NSEvent) {
         super.mouseMoved(with: event)
+        if controller?.isSnapshotMode == true {
+            NSCursor.crosshair.set()
+            return
+        }
         if drag == nil { linkPreview.mouseMoved(event) }
+    }
+
+    override func keyDown(with event: NSEvent) {
+        if event.keyCode == 53, let controller, controller.isSnapshotMode {
+            controller.isSnapshotMode = false
+            cancelSnapshotBand()
+            NSCursor.arrow.set()
+            return
+        }
+        super.keyDown(with: event)
+    }
+
+    // MARK: Snapshot selection
+
+    private func bandRect(from start: NSPoint, to end: NSPoint) -> NSRect {
+        NSRect(x: min(start.x, end.x), y: min(start.y, end.y), width: abs(start.x - end.x), height: abs(start.y - end.y))
+    }
+
+    private func updateSnapshotBand(to point: NSPoint) {
+        guard let snapshotStart else { return }
+        if snapshotBand == nil, let layer {
+            let band = CAShapeLayer()
+            band.fillColor = NSColor.controlAccentColor.withAlphaComponent(0.12).cgColor
+            band.strokeColor = NSColor.controlAccentColor.cgColor
+            band.lineWidth = 1.5
+            band.lineDashPattern = [5, 3]
+            band.zPosition = 1000
+            layer.addSublayer(band)
+            snapshotBand = band
+        }
+        snapshotBand?.path = CGPath(rect: bandRect(from: snapshotStart, to: point), transform: nil)
+    }
+
+    private func cancelSnapshotBand() {
+        snapshotStart = nil
+        snapshotBand?.removeFromSuperlayer()
+        snapshotBand = nil
+    }
+
+    private func finishSnapshot(at point: NSPoint) {
+        guard let start = snapshotStart, let controller else { return }
+        let rect = bandRect(from: start, to: point)
+        cancelSnapshotBand()
+        controller.isSnapshotMode = false
+        NSCursor.arrow.set()
+
+        let center = NSPoint(x: rect.midX, y: rect.midY)
+        guard let page = page(for: center, nearest: true) else { return }
+        if rect.width < 8 && rect.height < 8 {
+            controller.takeSnapshot(around: convert(center, to: page), on: page)
+        } else {
+            controller.takeSnapshot(of: convert(rect, to: page), on: page)
+        }
     }
 
     override func mouseExited(with event: NSEvent) {
@@ -44,6 +103,10 @@ final class ReaderPDFView: PDFView {
 
     override func mouseDown(with event: NSEvent) {
         linkPreview.dismiss()
+        if let controller, controller.isSnapshotMode {
+            snapshotStart = convert(event.locationInWindow, from: nil)
+            return
+        }
         guard let controller, controller.canAnnotate,
               let hit = location(of: event, nearest: false),
               let annotation = controller.editableObject(at: hit.point, on: hit.page) else {
@@ -64,6 +127,10 @@ final class ReaderPDFView: PDFView {
     }
 
     override func mouseDragged(with event: NSEvent) {
+        if snapshotStart != nil {
+            updateSnapshotBand(to: convert(event.locationInWindow, from: nil))
+            return
+        }
         guard let drag, let controller else {
             super.mouseDragged(with: event)
             return
@@ -86,6 +153,10 @@ final class ReaderPDFView: PDFView {
     }
 
     override func mouseUp(with event: NSEvent) {
+        if snapshotStart != nil {
+            finishSnapshot(at: convert(event.locationInWindow, from: nil))
+            return
+        }
         guard let drag else {
             super.mouseUp(with: event)
             return
@@ -95,7 +166,10 @@ final class ReaderPDFView: PDFView {
         NSCursor.arrow.set()
     }
 
+    private var lastMenuPoint: NSPoint?
+
     override func menu(for event: NSEvent) -> NSMenu? {
+        lastMenuPoint = convert(event.locationInWindow, from: nil)
         let menu = super.menu(for: event) ?? NSMenu()
         guard let controller, controller.canAnnotate,
               let hit = location(of: event, nearest: true) else { return menu }
@@ -139,7 +213,13 @@ final class ReaderPDFView: PDFView {
     }
 
     private func insertItems(controller: PDFController) -> [NSMenuItem] {
-        [
+        let point = lastMenuPoint
+        return [
+            ActionMenuItem(title: "Snapshot This Area", image: "camera.viewfinder") { [weak self] in
+                guard let self, let point, let page = self.page(for: point, nearest: true) else { return }
+                controller.takeSnapshot(around: self.convert(point, to: page), on: page)
+            },
+            .separator(),
             ActionMenuItem(title: "Add Text", image: "textbox") { controller.addTextBox() },
             ActionMenuItem(title: "Add Signature…", image: "signature") {
                 controller.addSignature(useSaved: SignatureStore.hasSaved)

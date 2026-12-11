@@ -12,7 +12,7 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
     }
 
     private enum RefKind: String {
-        case citation, figure, table
+        case citation, figure, table, theorem, equation
     }
 
     private enum Candidate {
@@ -36,6 +36,13 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
     private static let figurePattern = try! NSRegularExpression(
         pattern: #"\b(Figure|Fig\.|Table)\s?(\d{1,3}(?:\.\d{1,2})?)"#, options: [.caseInsensitive])
     private static let numberPattern = try! NSRegularExpression(pattern: #"\d{1,3}"#)
+    /// "Theorem 2.3", "Lemma 4", "Assumption A.1" and similar numbered statements.
+    private static let theoremPattern = try! NSRegularExpression(
+        pattern: #"\b(Theorem|Lemma|Proposition|Corollary|Definition|Assumption|Hypothesis|Example|Remark|Claim|Conjecture|Algorithm)\s+((?:[A-Z]\.?)?\d{1,2}(?:\.\d{1,3}){0,2})"#,
+        options: [.caseInsensitive])
+    /// Equation numbers such as "(3.44)", "(12)" or "(2a)". Two digits at most before the point, so "(2020)" isn't one.
+    private static let equationPattern = try! NSRegularExpression(
+        pattern: #"\((\d{1,2}(?:\.\d{1,3})?[a-z]?)\)"#)
 
     private weak var pdfView: PDFView?
     private var popover: NSPopover?
@@ -138,6 +145,23 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
             guard let bounds = page.selection(for: range)?.bounds(for: page) else { return nil }
             return .text(word.hasPrefix("tab") ? .table : .figure, number: number, page: page, bounds: bounds)
         }
+
+        for match in Self.theoremPattern.matches(in: snippet, range: all) {
+            let range = NSRange(location: match.range.location + start, length: match.range.length)
+            guard NSLocationInRange(index, range) else { continue }
+            let word = (snippet as NSString).substring(with: match.range(at: 1)).capitalized
+            let number = (snippet as NSString).substring(with: match.range(at: 2))
+            guard let bounds = page.selection(for: range)?.bounds(for: page) else { return nil }
+            return .text(.theorem, number: "\(word) \(number)", page: page, bounds: bounds)
+        }
+
+        for match in Self.equationPattern.matches(in: snippet, range: all) {
+            let range = NSRange(location: match.range.location + start, length: match.range.length)
+            guard NSLocationInRange(index, range) else { continue }
+            let label = (snippet as NSString).substring(with: match.range)
+            guard let bounds = page.selection(for: range)?.bounds(for: page) else { return nil }
+            return .text(.equation, number: label, page: page, bounds: bounds)
+        }
         return nil
     }
 
@@ -187,6 +211,12 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
             case .table:
                 // Captions sit above tables.
                 region = CGRect(x: box.minX, y: b.maxY - 280, width: box.width, height: 290)
+            case .theorem:
+                // The statement starts at its heading and runs down the page.
+                region = CGRect(x: box.minX, y: b.maxY - 170, width: box.width, height: 178)
+            case .equation:
+                // Equation numbers sit level with the middle of the equation, which may span several lines.
+                region = CGRect(x: box.minX, y: b.midY - 60, width: box.width, height: 120)
             }
             let clipped = region.intersection(box)
             guard !clipped.isNull, clipped.height > 20 else { return nil }
@@ -223,10 +253,43 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
                     break outer
                 }
             }
+        case .theorem:
+            // "Lemma 4" is stated where the words are followed by ".", ":", "(" or a line break,
+            // not where the text refers to it ("by Lemma 4, we have…").
+            for selection in document.findString(number, withOptions: [.caseInsensitive]) where !isHovered(selection) {
+                guard let hitPage = selection.pages.first,
+                      let next = nextVisibleCharacter(after: selection, on: hitPage),
+                      [".", ":", "(", "\n", "–", "—"].contains(next) else { continue }
+                result = Found(page: hitPage, bounds: selection.bounds(for: hitPage))
+                break
+            }
+        case .equation:
+            // An equation's own number is the last thing on its line.
+            for selection in document.findString(number, withOptions: []) where !isHovered(selection) {
+                guard let hitPage = selection.pages.first else { continue }
+                let next = nextVisibleCharacter(after: selection, on: hitPage)
+                guard next == nil || next == "\n" else { continue }
+                result = Found(page: hitPage, bounds: selection.bounds(for: hitPage))
+                break
+            }
         }
 
         if let result { found[cacheKey] = result } else { notFound.insert(cacheKey) }
         return result
+    }
+
+    /// The next character after a match that isn't a space or tab, with line breaks reported as "\n".
+    private func nextVisibleCharacter(after selection: PDFSelection, on page: PDFPage) -> String? {
+        let range = selection.range(at: 0, on: page)
+        guard range.location != NSNotFound, let text = page.string as NSString? else { return nil }
+        var index = range.location + range.length
+        while index < text.length {
+            let character = text.substring(with: NSRange(location: index, length: 1))
+            if character == "\n" || character == "\r" || character == "\u{2028}" { return "\n" }
+            if character != " " && character != "\t" && character != "\u{00A0}" { return character }
+            index += 1
+        }
+        return nil
     }
 
     /// A caption is followed by ":", "." or a dash ("Figure 3: …"), unlike a mention in running text.
@@ -261,6 +324,10 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
                                          filters: pdfView.contentFilters)
         content.onClick = { [weak self, weak pdfView] in
             pdfView?.go(to: target.destination)
+            self?.close()
+        }
+        content.onPin = { [weak self, weak pdfView] in
+            (pdfView as? ReaderPDFView)?.controller?.takeSnapshot(of: target.region, on: target.page)
             self?.close()
         }
 
@@ -358,6 +425,8 @@ final class LinkPreview: NSObject, NSPopoverDelegate {
 /// The popover's content: the rendered region with the reader's colours applied, and a caption.
 private final class PreviewContentView: NSView {
     var onClick: (() -> Void)?
+    var onPin: (() -> Void)?
+    private let pinButton = NSButton(title: "Pin", target: nil, action: nil)
 
     init(image: NSImage, caption: String, filters: [CIFilter]) {
         let padding: CGFloat = 8
@@ -380,9 +449,27 @@ private final class PreviewContentView: NSView {
         let label = NSTextField(labelWithString: caption)
         label.font = .systemFont(ofSize: 11)
         label.textColor = .secondaryLabelColor
-        label.frame = NSRect(x: padding + 2, y: padding, width: size.width - padding * 2 - 4, height: captionHeight)
+        pinButton.bezelStyle = .recessed
+        pinButton.controlSize = .small
+        pinButton.font = .systemFont(ofSize: 11)
+        pinButton.image = NSImage(systemSymbolName: "pin", accessibilityDescription: nil)
+        pinButton.imagePosition = .imageLeading
+        pinButton.toolTip = "Keep this in a floating snapshot window"
+        pinButton.target = self
+        pinButton.action = #selector(pinPressed)
+        pinButton.sizeToFit()
+        pinButton.frame.origin = NSPoint(x: size.width - padding - pinButton.frame.width,
+                                         y: padding + (captionHeight - pinButton.frame.height) / 2)
+        addSubview(pinButton)
+
+        label.frame = NSRect(x: padding + 2, y: padding,
+                             width: max(40, pinButton.frame.minX - padding - 8), height: captionHeight)
         label.lineBreakMode = .byTruncatingTail
         addSubview(label)
+    }
+
+    @objc private func pinPressed() {
+        onPin?()
     }
 
     required init?(coder: NSCoder) {
@@ -390,7 +477,9 @@ private final class PreviewContentView: NSView {
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
-        frame.contains(point) ? self : nil
+        let local = convert(point, from: superview)
+        if pinButton.frame.contains(local) { return pinButton }
+        return frame.contains(point) ? self : nil
     }
 
     override func mouseDown(with event: NSEvent) {

@@ -414,13 +414,13 @@ final class UpdateProgressPanel: NSObject {
     private let cancelButton = NSButton(title: "Cancel", target: nil, action: nil)
     private let onCancel: () -> Void
 
-    init(message: String, onCancel: @escaping () -> Void) {
+    init(title: String = "Updating Night Reader", message: String, onCancel: @escaping () -> Void) {
         self.onCancel = onCancel
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 380, height: 120),
                         styleMask: [.titled], backing: .buffered, defer: false)
         super.init()
 
-        panel.title = "Updating Night Reader"
+        panel.title = title
         panel.isReleasedWhenClosed = false
         panel.level = .floating
 
@@ -450,6 +450,10 @@ final class UpdateProgressPanel: NSObject {
 
     func setProgress(_ fraction: Double) {
         bar.doubleValue = fraction
+    }
+
+    func setMessage(_ message: String) {
+        label.stringValue = message
     }
 
     func setWorking(_ message: String) {

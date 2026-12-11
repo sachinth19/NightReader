@@ -24,6 +24,7 @@ struct PDFKitView: NSViewRepresentable {
         context.coordinator.appliedKey = appearance.key
         controller.pdfView.contentFilters = appearance.filters
         controller.pdfView.backgroundColor = appearance.gapColor
+        controller.applySnapshotAppearance()
     }
 }
 

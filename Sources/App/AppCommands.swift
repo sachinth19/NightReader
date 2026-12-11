@@ -61,6 +61,10 @@ struct AppCommands: Commands {
 
             Divider()
 
+            Button("Recognize Text in Scanned Pages…") { send(#selector(ReaderDocument.recognizeText(_:))) }
+
+            Divider()
+
             Button("Delete Pages…") { send(#selector(ReaderDocument.deletePages(_:))) }
         }
 
@@ -113,6 +117,8 @@ struct AppCommands: Commands {
                 .keyboardShortcut("f", modifiers: [.command, .shift])
             Button("Read Aloud") { send(#selector(ReaderDocument.toggleReadAloud(_:))) }
                 .keyboardShortcut("p", modifiers: [.command, .control])
+            Button("Take Snapshot") { send(#selector(ReaderDocument.toggleSnapshotMode(_:))) }
+                .keyboardShortcut("n", modifiers: [.command, .option])
 
             Divider()
 

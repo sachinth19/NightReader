@@ -3,6 +3,14 @@
 All notable changes to Night Reader are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-11
+
+### Added
+- **Theorem and equation previews.** Hover previews now also work for numbered statements such as "Theorem 2.3", "Lemma A.1", "Proposition 4" or "Assumption 2", and for equation numbers such as "(3.44)".
+- **Snapshots.** Keep a figure, table or equation in a small floating window while you read on. Click **Snapshot** in the ribbon (or press ⌥⌘N) and drag over the area, click **Pin** on any hover preview, or right-click a page and choose **Snapshot This Area**. Snapshots follow your reading mode, and you can scroll and resize them.
+- **Text recognition for scanned PDFs.** **Pages → Recognize Text** reads scanned pages with Apple's on-device text recognition and adds an invisible text layer, so you can search, select, highlight and read them aloud. The pages look the same, nothing leaves your Mac, and Undo removes it.
+- **Highlights synced to Markdown.** Turn on **Sync .md** in the Annotate tab (or in Settings) and every save also writes "Paper.highlights.md" beside "Paper.pdf", with all highlights and notes by page, ready for Obsidian, Notion or any editor.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
@@ -41,5 +49,6 @@ First release.
 - Replace Text, **Copy as Quote** (⌥⌘C) and **Look Up** (⌃⌘D).
 - Add or remove passwords. Undo everything with ⌘Z.
 
+[1.2.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.2.0
 [1.1.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.0.0

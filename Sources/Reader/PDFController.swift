@@ -46,6 +46,9 @@ final class PDFController: NSObject, ObservableObject {
     @Published private(set) var isPasswordProtected = false
     @Published var isReadingAloud = false
     @Published var isFocusMode = false
+    @Published var isSnapshotMode = false
+    var snapshots: [SnapshotWindowController] = []
+    var recognizedTextSources: [PDFDocument] = []
     @Published var readingTimeLeft: String?
     @Published var readingTimeDetail: String?
     @Published var caseSensitive = false {

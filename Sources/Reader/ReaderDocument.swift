@@ -57,8 +57,19 @@ final class ReaderDocument: NSDocument {
         })
     }
 
+    override func save(to url: URL, ofType typeName: String, for saveOperation: NSDocument.SaveOperationType,
+                       completionHandler: @escaping (Error?) -> Void) {
+        super.save(to: url, ofType: typeName, for: saveOperation) { [weak self] error in
+            if error == nil, saveOperation != .autosaveElsewhereOperation, saveOperation != .autosaveInPlaceOperation {
+                self?.controller?.syncHighlightsFile(nextTo: url)
+            }
+            completionHandler(error)
+        }
+    }
+
     override func close() {
         controller?.stopReadingAloud()
+        controller?.closeSnapshots()
         windowObservers.forEach { NotificationCenter.default.removeObserver($0) }
         windowObservers = []
         super.close()
@@ -219,4 +230,7 @@ extension ReaderDocument {
 
     @objc func findNextMatch(_ sender: Any?) { controller?.findNext() }
     @objc func findPreviousMatch(_ sender: Any?) { controller?.findPrevious() }
+
+    @objc func toggleSnapshotMode(_ sender: Any?) { controller?.isSnapshotMode.toggle() }
+    @objc func recognizeText(_ sender: Any?) { controller?.recognizeText() }
 }

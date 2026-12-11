@@ -29,6 +29,7 @@ struct RibbonView: View {
 
     @AppStorage(RibbonTab.defaultsKey) private var tab: RibbonTab = .home
     @AppStorage(RibbonTab.expandedKey) private var expanded = true
+    @AppStorage(HighlightSync.enabledKey) private var syncHighlights = false
     @State private var showsAdjustments = false
 
     var body: some View {
@@ -120,6 +121,7 @@ struct RibbonView: View {
             RibbonButton("Focus", "arrow.up.left.and.arrow.down.right", help: "Focus Mode (⇧⌘F)") {
                 document.toggleFocusMode(nil)
             }
+            snapshotButton
         }
     }
 
@@ -148,6 +150,10 @@ struct RibbonView: View {
             }
             RibbonButton("Export", "square.and.arrow.up", help: "Export Highlights and Notes to Markdown") {
                 document.exportHighlights(nil)
+            }
+            RibbonButton("Sync .md", "arrow.triangle.2.circlepath.doc.on.clipboard", isOn: syncHighlights,
+                         help: "Keep highlights in a Markdown file next to each PDF, updated every time you save") {
+                syncHighlights.toggle()
             }
         }
     }
@@ -202,6 +208,12 @@ struct RibbonView: View {
             RibbonButton("Split", "scissors", help: "Split PDF") { document.splitDocument(nil) }
             RibbonButton("Combine", "square.stack.3d.up", help: "Combine PDFs") { PDFFileTools.combinePDFs() }
         }
+        RibbonGroup("Scans") {
+            RibbonButton("Recognize Text", "text.viewfinder",
+                         help: "Make scanned pages searchable and selectable, using text recognition on this Mac") {
+                controller.recognizeText()
+            }
+        }
         RibbonGroup("Security") {
             RibbonButton("Password", "lock", help: "Set a Password") { document.setDocumentPassword(nil) }
             RibbonButton("Remove", "lock.open", help: "Remove the Password") { document.removeDocumentPassword(nil) }
@@ -236,6 +248,7 @@ struct RibbonView: View {
             RibbonButton("Contents", "list.bullet.indent") { showSidebarPanel(.contents) }
             RibbonButton("Bookmarks", "bookmark") { showSidebarPanel(.bookmarks) }
             RibbonButton("Ruler", "ruler", isOn: showsRuler, help: "Reading Ruler (⌥⌘R)") { showsRuler.toggle() }
+            snapshotButton
             RibbonButton("Focus", "arrow.up.left.and.arrow.down.right", help: "Focus Mode (⇧⌘F)") {
                 document.toggleFocusMode(nil)
             }
@@ -254,6 +267,14 @@ struct RibbonView: View {
             RibbonButton("Fit Width", "arrow.left.and.right", help: "Fit Width (⌘9)") { controller.fitWidth() }
             RibbonButton("Fit Page", "arrow.up.and.down", help: "Fit Page (⌥⌘9)") { controller.fitPage() }
         }
+    }
+
+    private var snapshotButton: some View {
+        RibbonButton("Snapshot", "camera.viewfinder", isOn: controller.isSnapshotMode,
+                     help: "Drag over a figure or equation to keep it in a floating window (⌥⌘N). Esc cancels.") {
+            controller.isSnapshotMode.toggle()
+        }
+        .disabled(!controller.canAnnotate)
     }
 
     private var readingModeMenu: some View {

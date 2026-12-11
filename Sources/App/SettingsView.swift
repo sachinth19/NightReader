@@ -9,6 +9,7 @@ struct SettingsView: View {
     @AppStorage(NightSchedule.endKey) private var nightEnd = NightSchedule.defaultEnd
     @AppStorage(Updater.autoCheckKey) private var autoCheckForUpdates = true
     @AppStorage(LinkPreview.enabledKey) private var hoverPreviews = true
+    @AppStorage(HighlightSync.enabledKey) private var syncHighlights = false
     @ObservedObject private var updater = Updater.shared
 
     var body: some View {
@@ -47,7 +48,14 @@ struct SettingsView: View {
 
             Section("Links and citations") {
                 Toggle("Preview links, citations and figures on hover", isOn: $hoverPreviews)
-                Text("Hover over a reference like [12] or “Figure 3” to see it without leaving the page. Click the preview to go there.")
+                Text("Hover over a reference like [12], “Figure 3”, “Theorem 2.1” or “(3.4)” to see it without leaving the page. Click the preview to go there, or Pin to keep it in a floating window.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Highlights") {
+                Toggle("Keep highlights in a Markdown file next to each PDF", isOn: $syncHighlights)
+                Text("Each time you save, “Paper.pdf” gets a “Paper.highlights.md” beside it with every highlight and note, ready for Obsidian, Notion or any text editor.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

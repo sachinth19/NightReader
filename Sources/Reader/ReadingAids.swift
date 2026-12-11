@@ -224,15 +224,10 @@ extension PDFController {
         return rest == 0 ? "\(hours) h" : "\(hours) h \(rest) min"
     }
 
-    func exportHighlights() {
+    /// The document's highlights and notes as Markdown, grouped by page, or nil if there are none.
+    func highlightsMarkdown() -> String? {
         loadMarkupsIfNeeded()
-        guard !markups.isEmpty else {
-            let alert = NSAlert()
-            alert.messageText = "No highlights yet"
-            alert.informativeText = "Highlight some text or add notes first, then export them."
-            alert.runModal()
-            return
-        }
+        guard !markups.isEmpty else { return nil }
 
         var lines = ["# \(documentTitle)", ""]
         for pageIndex in Set(markups.map(\.pageIndex)).sorted() {
@@ -247,6 +242,27 @@ extension PDFController {
                 lines.append("")
             }
         }
+        return lines.joined(separator: "\n")
+    }
+
+    /// With the setting on, writes "<name>.highlights.md" beside the PDF each time it's saved.
+    func syncHighlightsFile(nextTo pdfURL: URL) {
+        guard HighlightSync.isEnabled else { return }
+        let url = HighlightSync.fileURL(for: pdfURL)
+        let markdown = highlightsMarkdown()
+            ?? (FileManager.default.fileExists(atPath: url.path) ? "# \(documentTitle)\n\nNo highlights yet.\n" : nil)
+        guard let markdown else { return }
+        try? markdown.write(to: url, atomically: true, encoding: .utf8)
+    }
+
+    func exportHighlights() {
+        guard let markdown = highlightsMarkdown() else {
+            let alert = NSAlert()
+            alert.messageText = "No highlights yet"
+            alert.informativeText = "Highlight some text or add notes first, then export them."
+            alert.runModal()
+            return
+        }
 
         let panel = NSSavePanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "md") ?? .plainText]
@@ -255,7 +271,7 @@ extension PDFController {
         guard panel.runModal() == .OK, let url = panel.url else { return }
 
         do {
-            try lines.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+            try markdown.write(to: url, atomically: true, encoding: .utf8)
         } catch {
             NSApp.presentError(error)
         }
@@ -315,5 +331,18 @@ struct PageAdjustmentsView: View {
         }
         .padding(16)
         .frame(width: 260)
+    }
+}
+
+enum HighlightSync {
+    static let enabledKey = "syncHighlightsMarkdown"
+
+    static var isEnabled: Bool {
+        UserDefaults.standard.bool(forKey: enabledKey)
+    }
+
+    /// "Paper.pdf" → "Paper.highlights.md" in the same folder.
+    static func fileURL(for pdfURL: URL) -> URL {
+        pdfURL.deletingPathExtension().appendingPathExtension("highlights").appendingPathExtension("md")
     }
 }
