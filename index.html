@@ -69,7 +69,7 @@ nav .links a:hover{color:var(--ink)}
         <a class="btn main" href="https://github.com/sachinth19/NightReader/releases/latest">download --mac</a>
         <a class="btn" href="#docs">manual</a>
       </div>
-      <div class="req">Version 1.1 · macOS 14 or later · Apple Silicon and Intel</div>
+      <div class="req">Version 1.2 · macOS 14 or later · Apple Silicon and Intel</div>
     </div>
   </div>
 
@@ -161,18 +161,18 @@ nav .links a:hover{color:var(--ink)}
   <p class="lead">What's new in each version. From 1.1 on, Night Reader installs new versions by itself.</p>
   <div class="card">
     <div class="head">
-      <span class="tag">v1.1.0</span><span class="latest">latest</span><span class="date">December 10, 2026</span>
-      <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.1.0">Release notes on GitHub</a>
+      <span class="tag">v1.2.0</span><span class="latest">latest</span><span class="date">December 11, 2026</span>
+      <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.2.0">Release notes on GitHub</a>
     </div>
     <div class="body">
-      <div class="item"><b>Ribbon</b><p>Home, Annotate, Insert, Pages and View tabs with labelled buttons, in one slim row that wraps onto more rows in narrow windows. Hide it with <kbd>⌥⌘B</kbd>.</p></div>
-      <div class="item"><b>Automatic updates</b><p>A daily check for new versions, with release notes, a verified download and a relaunch into the new version. Check any time from Night Reader → Check for Updates.</p></div>
-      <div class="item"><b>Citation and figure previews</b><p>Rest the pointer on [12], “Figure 3”, “Table 2” or any link to see it in a small preview in your reading colours. Click it to jump there.</p></div>
-      <div class="item"><b>Reading progress</b><p>Progress bars on files in the Library, and a Continue Reading row for PDFs you haven't finished.</p></div>
+      <div class="item"><b>Theorem and equation previews</b><p>Hover “Theorem 2.3”, “Lemma A.1”, “Assumption 2” or an equation number like “(3.44)” to see it without leaving your place.</p></div>
+      <div class="item"><b>Snapshots</b><p>Keep a figure, table or equation in a small floating window while you read on. Drag over it with <kbd>⌥⌘N</kbd>, or click Pin on any preview.</p></div>
+      <div class="item"><b>Text recognition for scans</b><p>Pages → Recognize Text makes scanned pages searchable and selectable, with Apple's text recognition, entirely on your Mac.</p></div>
+      <div class="item"><b>Highlights synced to Markdown</b><p>Turn on Sync .md and each save writes “Paper.highlights.md” beside the PDF, ready for Obsidian or Notion.</p></div>
     </div>
-    <div class="foot"><b>fixed:</b> Pitch Black now paints the whole toolbar black in reading windows.</div>
   </div>
-  <p class="older"><span>v1.0.0</span> · December 8, 2026 · First release: Smart Invert, Night and Sepia modes, Library and collections, highlights and notes, page editing. <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.0.0">Notes</a></p>
+  <p class="older"><span>v1.1.0</span> · December 10, 2026 · Ribbon, automatic updates, citation and figure previews, reading progress in the Library. <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.1.0">Notes</a></p>
+  <p class="older" style="margin-top:6px"><span>v1.0.0</span> · December 8, 2026 · First release: Smart Invert, Night and Sepia modes, Library and collections, highlights and notes, page editing. <a href="https://github.com/sachinth19/NightReader/releases/tag/v1.0.0">Notes</a></p>
 </div></section>
 
 <style>
@@ -211,7 +211,8 @@ kbd{color:var(--y)!important;font:500 12px ui-monospace,'SF Mono',Menlo,'JetBrai
         <li>Reading time left in the current chapter</li>
         <li>Tabs, two-page and book layouts, and it reopens where you left off</li>
         <li>App themes: Dark, Pitch Black and Light</li>
-        <li><b>Hover previews</b> of citations, figures and links</li>
+        <li><b>Hover previews</b> of citations, figures, theorems, equations and links</li>
+        <li><b>Snapshots</b> keep a figure in a floating window</li>
       </ul>
     </div>
     <div class="col">
@@ -239,6 +240,7 @@ kbd{color:var(--y)!important;font:500 12px ui-monospace,'SF Mono',Menlo,'JetBrai
         <li>Copy as Quote <kbd>⌥⌘C</kbd> and Look Up <kbd>⌃⌘D</kbd></li>
         <li>Add or remove passwords, and undo anything with <kbd>⌘Z</kbd></li>
         <li>Every tool one click away in the <b>ribbon</b></li>
+        <li><b>Recognize text</b> in scanned PDFs, on your Mac</li>
       </ul>
     </div>
   </div>
@@ -280,7 +282,7 @@ details p{color:var(--mute);margin:10px 0 0}
   <p class="lead">Install it, learn the shortcuts, and see exactly what it stores on your Mac.</p>
   <div class="grid">
     <div class="toc">
-      <a href="#install">Install</a><a href="#first">First launch</a><a href="#modes-help">Reading modes</a><a href="#shortcuts">Shortcuts</a><a href="#ribbon">Ribbon</a><a href="#previews">Previews</a><a href="#highlights">Highlights</a><a href="#updates">Updates</a><a href="#privacy">Your files</a><a href="#uninstall">Uninstall</a><a href="#faq">FAQ</a>
+      <a href="#install">Install</a><a href="#first">First launch</a><a href="#modes-help">Reading modes</a><a href="#shortcuts">Shortcuts</a><a href="#ribbon">Ribbon</a><a href="#previews">Previews</a><a href="#snapshots">Snapshots</a><a href="#ocr">Scans</a><a href="#highlights">Highlights</a><a href="#updates">Updates</a><a href="#privacy">Your files</a><a href="#uninstall">Uninstall</a><a href="#faq">FAQ</a>
     </div>
     <div class="doc">
       <section id="install">
@@ -329,6 +331,7 @@ details p{color:var(--mute);margin:10px 0 0}
             <tr><td>Copy as Quote</td><td><kbd>⌥⌘C</kbd></td></tr>
             <tr><td>Look Up selected word</td><td><kbd>⌃⌘D</kbd></td></tr>
             <tr><td>Show or hide the ribbon</td><td><kbd>⌥⌘B</kbd></td></tr>
+            <tr><td>Take a snapshot</td><td><kbd>⌥⌘N</kbd></td></tr>
             <tr><td>Undo</td><td><kbd>⌘Z</kbd></td></tr>
           </tbody>
         </table></div>
@@ -351,15 +354,33 @@ details p{color:var(--mute);margin:10px 0 0}
       </section>
 
       <section id="previews">
-        <h3>Citation and figure previews</h3>
-        <p>Rest the pointer for a moment on a citation like <b>[12]</b>, a mention like <b>Figure 3</b> or <b>Table 2</b>, or any link inside the PDF. A small preview of the reference entry, figure or table opens beside it, in your current reading mode. Click the preview to go there, or move the pointer away to close it.</p>
+        <h3>Reference previews</h3>
+        <p>Rest the pointer for a moment on a citation like <b>[12]</b>, a mention like <b>Figure 3</b> or <b>Table 2</b>, a numbered statement like <b>Theorem 2.3</b>, <b>Lemma A.1</b> or <b>Assumption 2</b>, an equation number like <b>(3.44)</b>, or any link inside the PDF. A small preview opens beside it, in your current reading mode. Click the preview to go there, click <b>Pin</b> to keep it in a snapshot window, or move the pointer away to close it.</p>
         <p>Turn previews off in <b>Settings → Links and citations</b>.</p>
+      </section>
+
+      <section id="snapshots">
+        <h3>Snapshots</h3>
+        <p>A snapshot keeps part of a page, such as a figure, a table or a key equation, in a small floating window while you read on elsewhere. Make one in any of three ways:</p>
+        <ol class="steps">
+          <li>Click <b>Snapshot</b> in the ribbon or press <kbd>⌥⌘N</kbd>, then drag over the area. A single click takes a band of the page around it; <kbd>Esc</kbd> cancels.</li>
+          <li>Click <b>Pin</b> on any reference preview.</li>
+          <li>Right-click a page and choose <b>Snapshot This Area</b>.</li>
+        </ol>
+        <p>Snapshots follow your reading mode. Scroll, zoom or resize them; close them like any window.</p>
+      </section>
+
+      <section id="ocr">
+        <h3>Scanned PDFs</h3>
+        <p>Scanned pages are pictures, so you can't search or select their words. Choose <b>Pages → Recognize Text</b> (or the button on the ribbon's Pages tab). Night Reader reads each scanned page with Apple's on-device text recognition and adds an invisible text layer under the image.</p>
+        <p>The pages look exactly the same, but now search, selection, highlighting, Copy as Quote and Read Aloud all work. Nothing is uploaded. Save the PDF to keep the result, or use <b>Edit → Undo</b> to remove it.</p>
       </section>
 
       <section id="highlights">
         <h3>Highlights and notes</h3>
         <p>Select text and choose highlight, underline or strikethrough. Click a highlight to add a note. Every highlight appears in the sidebar, so you can jump back to it.</p>
         <p>To take your notes elsewhere, use <b>Export Highlights and Notes</b>. You get a Markdown file with each passage, its page number and your note, ready for Obsidian, Notion or any text editor.</p>
+        <p>To keep that file up to date automatically, turn on <b>Sync .md</b> in the ribbon's Annotate tab (or in Settings). Every time you save “Paper.pdf”, Night Reader also writes “Paper.highlights.md” in the same folder.</p>
         <p class="warn"><b>Replace Text only covers the words.</b> The original text is still inside the file underneath, so don't use it to hide private information.</p>
       </section>
 
@@ -376,6 +397,7 @@ details p{color:var(--mute);margin:10px 0 0}
         <ul>
           <li>Its settings: <code>~/Library/Preferences/io.github.sachinth19.nightreader.plist</code></li>
           <li><code>Library.json</code> (favorites and collections) and <code>ReadingState.json</code> (last page and zoom) in <code>~/Library/Application Support/Night Reader/</code></li>
+          <li>If you turn on <b>Sync .md</b>: a “.highlights.md” file beside each PDF you save.</li>
           <li>Files you choose to save, always through a normal Save dialog. Split adds 2, 3 and so on to names instead of overwriting.</li>
         </ul>
         <p>Saving changes overwrites the PDF, as in Preview. Use <b>Save As</b> to keep the original.</p>
@@ -416,7 +438,7 @@ footer a{color:var(--mute)}
 </style>
 <section class="band end"><div class="wrap">
   <h2>Read late. Sleep better.</h2>
-  <a class="btn" href="https://github.com/sachinth19/NightReader/releases/latest">Download Night Reader 1.1</a>
+  <a class="btn" href="https://github.com/sachinth19/NightReader/releases/latest">Download Night Reader 1.2</a>
 </div></section>
 <footer><div class="wrap">
   <span>Night Reader · a free PDF reader for macOS</span>
