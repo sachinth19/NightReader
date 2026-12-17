@@ -36,7 +36,9 @@ final class ReaderDocument: NSDocument {
         hosting.sceneBridgingOptions = [.toolbars]
 
         let window = NSWindow(contentViewController: hosting)
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+        // No .fullSizeContentView: the PDF stays below the toolbar, which keeps the standard
+        // translucent macOS look instead of showing the page area through it.
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.toolbarStyle = .unified
         window.setContentSize(NSSize(width: 1180, height: 820))
         window.minSize = NSSize(width: 760, height: 520)

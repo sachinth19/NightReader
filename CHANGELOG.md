@@ -3,6 +3,14 @@
 All notable changes to Night Reader are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-17
+
+### Fixed
+- **A standard Mac toolbar.** The toolbar in reading windows was solid black. It's now the translucent macOS toolbar, like Preview's or Finder's, in every theme, Pitch Black included.
+
+### Changed
+- **The ribbon is gone.** Its tools now live in a single **Tools** menu (⋯) at the right end of the toolbar, grouped into Annotate, Insert, Pages and View. Reading windows keep one standard toolbar, which hides in full screen like any other Mac app.
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
@@ -49,6 +57,7 @@ First release.
 - Replace Text, **Copy as Quote** (⌥⌘C) and **Look Up** (⌃⌘D).
 - Add or remove passwords. Undo everything with ⌘Z.
 
+[1.3.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.3.0
 [1.2.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.2.0
 [1.1.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sachinth19/NightReader/releases/tag/v1.0.0

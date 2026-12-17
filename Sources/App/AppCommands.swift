@@ -12,7 +12,6 @@ struct AppCommands: Commands {
     @AppStorage(AppTheme.defaultsKey) private var theme: AppTheme = .dark
     @AppStorage("showSidebar") private var showSidebar = true
     @AppStorage("readingRuler") private var showsRuler = false
-    @AppStorage(RibbonTab.visibleKey) private var showRibbon = true
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
@@ -131,8 +130,6 @@ struct AppCommands: Commands {
         CommandGroup(replacing: .sidebar) {
             Button(showSidebar ? "Hide Sidebar" : "Show Sidebar") { showSidebar.toggle() }
                 .keyboardShortcut("s", modifiers: [.command, .option])
-            Button(showRibbon ? "Hide Ribbon" : "Show Ribbon") { showRibbon.toggle() }
-                .keyboardShortcut("b", modifiers: [.command, .option])
         }
 
         CommandGroup(after: .toolbar) {

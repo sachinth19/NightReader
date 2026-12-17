@@ -38,7 +38,6 @@ struct ReaderView: View {
     @State private var sidebarMode: SidebarMode = .pages
     @AppStorage("showSidebar") private var showSidebar = true
     @AppStorage("readingRuler") private var showsRuler = false
-    @AppStorage(RibbonTab.visibleKey) private var showRibbon = true
     @AppStorage(Prefs.brightness) private var brightness = 0.0
     @AppStorage(Prefs.contrast) private var contrast = 1.0
     @State private var showsAdjustments = false
@@ -76,7 +75,9 @@ struct ReaderView: View {
             }
         }
         .frame(minWidth: 720, minHeight: 500)
-        .background(WindowAccessor { window in WindowChrome.apply(theme, to: window) })
+        .background(WindowAccessor { window in
+            WindowChrome.apply(to: window)
+        })
     }
 
     private var readerView: some View {
@@ -118,23 +119,12 @@ struct ReaderView: View {
             .surface(.content)
             .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 360)
         } detail: {
-            VStack(spacing: 0) {
-                if showRibbon && !controller.isFocusMode {
-                    RibbonView(document: document, controller: controller, mode: $mode,
-                               markupColor: $markupColor, showsRuler: $showsRuler, showSidebar: $showSidebar,
-                               blackBackground: theme.usesBlackBackground) { panel in
-                        sidebarMode = panel
-                        showSidebar = true
-                    }
-                    Divider()
-                }
-                PDFKitView(controller: controller, appearance: appearance, showsRuler: showsRuler)
-            }
+            PDFKitView(controller: controller, appearance: appearance, showsRuler: showsRuler)
         }
         .toolbar(removing: .sidebarToggle)
         .toolbar { toolbarContent }
-        .toolbarBackground(theme.usesBlackBackground ? .visible : .automatic, for: .windowToolbar)
-        .toolbarBackground(theme.usesBlackBackground ? AnyShapeStyle(Color.black) : AnyShapeStyle(.bar), for: .windowToolbar)
+        .toolbarBackground(.visible, for: .windowToolbar)
+        .toolbarBackground(.bar, for: .windowToolbar)
         .searchable(text: $searchText, placement: .toolbar, prompt: "Find in document")
         .onSubmit(of: .search) {
             sidebarMode = .search
@@ -298,6 +288,12 @@ struct ReaderView: View {
                 Image(systemName: appearance.isDark ? "moon.fill" : "sun.max")
             }
             .help("Reading Mode (⇧⌘D toggles dark)")
+
+            ToolsMenu(document: document, controller: controller, mode: $mode, markupColor: $markupColor,
+                      showsRuler: $showsRuler, showSidebar: $showSidebar) { panel in
+                sidebarMode = panel
+                showSidebar = true
+            }
         }
     }
 
